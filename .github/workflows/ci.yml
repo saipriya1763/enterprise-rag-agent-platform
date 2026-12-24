@@ -21,10 +21,10 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install pytest fastapi httpx sqlalchemy pydantic pydantic-settings
+          python -m pip list
       - name: Run pytest suite
-        run: python -m pytest -v
+        run: python -m pytest -v --tb=short -rA
       - name: Run API smoke check
         run: python -m backend.smoke_cli --repo . --db /tmp/nexus_smoke.db
       - name: Generate readiness snapshot
         run: python -m backend.readiness_snapshot --repo . --out artifacts/readiness_snapshot.json
-
