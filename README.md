@@ -24,12 +24,21 @@ I built **enterprise-rag-agent-platform** to put the core pieces of an enterpris
 | `POST` | `/automation/leads/approve` |
 | `GET` | `/observability/traces` |
 | `GET` | `/observability/audit-export` |
+| `POST` | `/agents/debate` |
+| `GET` | `/memory/{session_id}` |
+| `GET` | `/agents/stream` |
 
 ## Current Status
 
-- **Tests:** 33 passing (`unit`, `integration`, `security`, and `end_to_end`)
+- **Tests:** 35 passing (`unit`, `integration`, `security`, and `end_to_end`)
 - **Workspace index:** 89 Python files, 1 doc, 144 unique chunks
 - **CI:** GitHub Actions runs `pytest`, the API smoke CLI, and the readiness snapshot on push
+
+## Architecture & Tradeoffs
+
+- **Memory storage:** `ConversationMemory` defaults to SQLite (configurable via `NEXUS_MEMORY_DB` / temp path) for zero-setup local runs and deterministic tests, while `database/` keeps `pgvector`-ready schema helpers for Postgres deployments.
+- **Offline & deterministic fallbacks:** Debate, routing, and reflection execute cleanly when external LLM keys are unset so CI and local smoke checks stay reproducible.
+- **Streaming vs. batching:** `GET /agents/stream` emits SSE progress frames (`route`, `debate`, `done`) for interactive runs, while `POST /automation/leads/batch` and idempotent approvals handle heavier operational flows.
 
 ## Local Verification (PowerShell)
 
