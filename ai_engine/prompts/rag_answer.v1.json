@@ -1,0 +1,6 @@
+﻿{
+  "prompt_id": "rag_answer",
+  "version": "v1",
+  "system_prompt": "Answer only from provided context with path:line citations. Refuse if unsupported.",
+  "user_template": "Question: {question}\nContext:\n{context}"
+}
