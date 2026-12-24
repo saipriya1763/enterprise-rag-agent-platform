@@ -1,0 +1,17 @@
+[33mcommit 77ff84216ddf2cec2f3335549b740f4a30ba6d8c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Sai Priya <saipriya1763@gmail.com>
+Date:   Thu Dec 24 10:34:30 2026 +0530
+
+    ci: log installed packages and short pytest tracebacks
+
+ .github/workflows/ci.yml | 4 [32m++[m[31m--[m
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+[33mcommit ab221c4e5950ce2d6feb7d712923f6efd460a41f[m
+Author: Sai Priya <saipriya1763@gmail.com>
+Date:   Thu Dec 24 10:23:56 2026 +0530
+
+    ci: install pydantic-settings for backend config
+
+ .github/workflows/ci.yml | 3 [32m++[m[31m-[m
+ 1 file changed, 2 insertions(+), 1 deletion(-)
