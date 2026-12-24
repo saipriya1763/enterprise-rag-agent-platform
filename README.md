@@ -1,39 +1,40 @@
 # NEXUS AI
 
-Production-oriented enterprise AI monorepo built with **FastAPI**, **SQLAlchemy / pgvector**, **hybrid AST + Markdown RAG**, **step-budgeted agents**, **idempotent lead automation**, **security guardrails**, and **JSONL observability exports**.
+I built NEXUS AI to put the core pieces of an enterprise AI backend—hybrid retrieval, agent step budgets, lead automation, guardrails, and audit exports—into one clean, testable FastAPI repo. Instead of stopping at a basic RAG demo, it handles code and documentation together, keeps lead approvals replay-safe, and logs actions as structured JSONL for easy debugging and compliance checks.
 
-## Verification Snapshot (NEXUS AI API v0.1.0)
+## Architecture Overview
 
-- **Pytest suite:** `32` passing tests
-- **HTTP routes:** `16` registered endpoints
-- **Indexed workspace:** `89` Python files, `1` docs, `144` unique chunks
+- **Hybrid RAG & Evals (`ai_engine/`, `database/`)**: Combines AST-based Python code chunking with Markdown section chunking, content-hash deduplication, grounded refusal when context is weak, and `recall@k` evaluation checks with `pgvector`-ready schema helpers.
+- **Agents & Guardrails (`ai_engine/agents/`, `security/`)**: Runs step-budgeted research loops with timeout/failure fallbacks alongside a gateway that redacts PII and screens unsafe prompts before they hit downstream logic.
+- **Automation & Observability (`automation/`, `observability/`)**: Processes lead batches with dead-letter accounting and an idempotent approval queue (`POST /automation/leads/approve`), paired with cost/retry tracking and JSONL audit/trace exports.
 
-## Endpoints
+## API Endpoints
 
-| Methods | Path |
+| Method | Path |
 | --- | --- |
-| `POST` | `/agents/research` |
-| `POST` | `/auth/login` |
-| `POST` | `/auth/register` |
-| `POST` | `/automation/leads/approve` |
-| `POST` | `/automation/leads/batch` |
-| `GET` | `/docs` |
-| `GET` | `/docs/oauth2-redirect` |
-| `POST` | `/evals/run` |
 | `GET` | `/health` |
-| `GET` | `/observability/audit-export` |
-| `GET` | `/observability/traces` |
-| `GET` | `/openapi.json` |
-| `POST` | `/rag/hybrid-query` |
+| `POST` | `/auth/register` |
+| `POST` | `/auth/login` |
 | `POST` | `/rag/query` |
-| `GET` | `/redoc` |
+| `POST` | `/rag/hybrid-query` |
+| `POST` | `/evals/run` |
 | `POST` | `/security/screen` |
+| `POST` | `/agents/research` |
+| `POST` | `/automation/leads/batch` |
+| `POST` | `/automation/leads/approve` |
+| `GET` | `/observability/traces` |
+| `GET` | `/observability/audit-export` |
 
-## Local Verification (Windows PowerShell)
+## Current Status
+
+- **Tests:** 33 passing (`unit`, `integration`, `security`, and `end_to_end`)
+- **Workspace index:** 89 Python files, 1 doc, 144 unique chunks
+- **CI:** GitHub Actions runs `pytest`, the API smoke CLI, and the readiness snapshot on push
+
+## Local Verification (PowerShell)
 
 ```powershell
 $env:PYTHONPATH = (Get-Location).Path
 python -m pytest -v
 python -m backend.smoke_cli --repo . --db (Join-Path $env:TEMP "nexus_smoke.db")
 python -m backend.readiness_snapshot --repo . --out (Join-Path $env:TEMP "nexus_readiness.json")
-```
