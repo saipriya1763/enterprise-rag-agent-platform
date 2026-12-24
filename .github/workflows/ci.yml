@@ -1,4 +1,4 @@
-﻿name: NEXUS AI CI
+﻿name: Enterprise RAG Agent Platform CI
 
 on:
   push:

@@ -32,7 +32,7 @@ def count_test_functions(tests_dir: Path) -> int:
 def build_readiness_snapshot(repo_root: Path, out_path: Path) -> dict[str, object]:
     ingested = ingest_hybrid_workspace(repo_root)
     snapshot: dict[str, object] = {
-        "project": "nexus-ai",
+        "project": "enterprise-rag-agent-platform",
         "app_title": backend_main.app.title,
         "version": backend_main.app.version,
         "test_functions": count_test_functions(repo_root / "tests"),
@@ -50,7 +50,7 @@ def build_readiness_snapshot(repo_root: Path, out_path: Path) -> dict[str, objec
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate NEXUS AI readiness snapshot")
+    parser = argparse.ArgumentParser(description="Generate readiness snapshot for enterprise-rag-agent-platform")
     parser.add_argument("--repo", default=".", help="Repository root")
     parser.add_argument("--out", default="artifacts/readiness_snapshot.json", help="Output JSON path")
     args = parser.parse_args(argv)

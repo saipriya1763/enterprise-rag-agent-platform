@@ -10,6 +10,6 @@ def test_readiness_snapshot_generation(tmp_path: Path) -> None:
     snap = build_readiness_snapshot(repo, out)
     assert out.exists()
     loaded = json.loads(out.read_text(encoding="utf-8"))
-    assert loaded["project"] == "nexus-ai"
+    assert loaded["project"] == "enterprise-rag-agent-platform"
     assert loaded["test_functions"] >= 30
     assert any(r["path"] == "/rag/hybrid-query" for r in loaded["endpoints"])

@@ -1,8 +1,12 @@
-# NEXUS AI
+# Enterprise RAG & Agent Platform
 
 I built NEXUS AI to put the core pieces of an enterprise AI backend—hybrid retrieval, agent step budgets, lead automation, guardrails, and audit exports—into one clean, testable FastAPI repo. Instead of stopping at a basic RAG demo, it handles code and documentation together, keeps lead approvals replay-safe, and logs actions as structured JSONL for easy debugging and compliance checks.
 
+<<<<<<< HEAD
 ## Architecture Overview
+=======
+## Verification Snapshot (Enterprise RAG & Agent Platform API v0.1.0)
+>>>>>>> 1d2d3b3 (chore: rename project references to enterprise-rag-agent-platform)
 
 - **Hybrid RAG & Evals (`ai_engine/`, `database/`)**: Combines AST-based Python code chunking with Markdown section chunking, content-hash deduplication, grounded refusal when context is weak, and `recall@k` evaluation checks with `pgvector`-ready schema helpers.
 - **Agents & Guardrails (`ai_engine/agents/`, `security/`)**: Runs step-budgeted research loops with timeout/failure fallbacks alongside a gateway that redacts PII and screens unsafe prompts before they hit downstream logic.

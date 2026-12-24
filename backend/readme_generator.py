@@ -18,7 +18,7 @@ def render_readme(snapshot: dict[str, object]) -> str:
     )
 
     lines = [
-        "# NEXUS AI",
+        "# Enterprise RAG & Agent Platform",
         "",
         "Production-oriented enterprise AI monorepo built with **FastAPI**, **SQLAlchemy / pgvector**, **hybrid AST + Markdown RAG**, **step-budgeted agents**, **idempotent lead automation**, **security guardrails**, and **JSONL observability exports**.",
         "",
@@ -58,7 +58,7 @@ def generate_readme(repo_root: Path, out_path: Path, snapshot_path: Path | None 
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate NEXUS AI README.md from readiness snapshot")
+    parser = argparse.ArgumentParser(description="Generate README.md for enterprise-rag-agent-platform from readiness snapshot")
     parser.add_argument("--repo", default=".", help="Repository root")
     parser.add_argument("--snapshot", default=None, help="Optional existing readiness_snapshot.json")
     parser.add_argument("--out", default="README.md", help="Output README path")
