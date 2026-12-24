@@ -28,6 +28,7 @@ from backend.schemas.ai import (
 )
 from backend.schemas.auth import AuthResponse, LoginRequest, RegisterRequest
 from security.guardrails.gateway import screen_input
+from backend.api.agentic_routes import router as agentic_router
 
 
 def build_engine(url: str | None = None):
@@ -426,3 +427,5 @@ def audit_export(organization_id: str | None = None, limit: int = 100) -> str:
                 )
             )
     return "\n".join(lines)
+
+app.include_router(agentic_router)
